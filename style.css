@@ -307,13 +307,6 @@ section[id] { scroll-margin-top: 4.5rem; }
 .bit-row button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .card .bit-out { margin-top: 0.4rem; font-size: 0.9rem; }
 .bit-out b { color: var(--link); }
-.fn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--text); font-family: ui-monospace, Consolas, monospace; }
-.fn-row select { font: inherit; border: 1.5px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); padding: 0.1rem 0.25rem; cursor: pointer; }
-.fn-row select:hover { border-color: var(--accent); }
-.card .fn-out { font-size: 0.85rem; margin-top: 0.5rem; min-height: 2.6em; }
-.fn-out span { display: inline-block; margin: 0 0.3rem 0.2rem 0; padding: 0.05rem 0.55rem; border-radius: 999px; font-weight: 600; }
-.fn-out .yes { background: #e3f6ea; color: #1f6b41; }
-.fn-out .no { background: #fde8e8; color: #9b2c2c; }
 
 /* Laptops and bigger screens: use the extra space */
 @media (min-width: 900px) {
@@ -346,7 +339,6 @@ section[id] { scroll-margin-top: 4.5rem; }
 @media (pointer: coarse) {
   .topnav a:not(.brand) { padding: 0.45rem 0.7rem; }
   .topics summary { padding: 0.5rem 0; }
-  .fn-row select { padding: 0.4rem 0.3rem; }
   .bit-row button { height: 2.75rem; }
   .card .try, .project .try { padding: 0.4rem 0; }
 }

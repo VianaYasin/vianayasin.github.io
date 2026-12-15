@@ -37,7 +37,7 @@
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#fff0f5">
-  <link rel="stylesheet" href="style.css?v=2026121509">
+  <link rel="stylesheet" href="style.css?v=2026121510">
 </head>
 <body>
   <header>
@@ -102,15 +102,6 @@
         <article class="card">
           <h3>➗ Mathematik I</h3>
           <p>Thinking precisely: logic, proofs and functions, then linear algebra with vectors and matrices, and a first look at calculus.</p>
-          <div class="fn">
-            <p class="mini">Try it: build a function f from {1, 2, 3} to {a, b, c}</p>
-            <div class="fn-row">
-              <label>f(1) = <select><option>a</option><option>b</option><option>c</option></select></label>
-              <label>f(2) = <select><option>a</option><option selected>b</option><option>c</option></select></label>
-              <label>f(3) = <select><option>a</option><option selected>b</option><option>c</option></select></label>
-            </div>
-            <p class="fn-out" aria-live="polite"></p>
-          </div>
           <details class="topics">
             <summary>What I learned</summary>
             <ul class="chips">
@@ -289,21 +280,6 @@
         });
         bitRow.append(b);
       }
-    }
-
-    // Function checker (Mathematik card)
-    const fn = document.querySelector(".fn");
-    if (fn) {
-      const sels = [...fn.querySelectorAll("select")], out = fn.querySelector(".fn-out");
-      const check = () => {
-        const vals = sels.map(s => s.value), distinct = new Set(vals).size;
-        const inj = distinct === vals.length, sur = distinct === 3;
-        const tag = (ok, name) => `<span class="${ok ? "yes" : "no"}">${ok ? "✓" : "✗"} ${name}</span>`;
-        out.innerHTML = tag(inj, "injective") + tag(sur, "surjective") + tag(inj && sur, "bijective") +
-          `<br><small>${inj && sur ? "Every letter is hit exactly once 🎉" : inj ? "" : "Two numbers share a letter, so some letter is never hit."}</small>`;
-      };
-      sels.forEach(s => s.addEventListener("change", check));
-      check();
     }
 
     // Gently fade sections in as you scroll (skipped if the visitor prefers less motion)
