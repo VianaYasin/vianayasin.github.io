@@ -7,7 +7,7 @@
   --card: #ffffff;
   --border: #f6d5e1;
   --band: #ffe4ee;       /* slightly deeper pink for alternating sections */
-  --page: 1120px;        /* content width on laptops */
+  --page: min(90vw, 1560px); /* content grows with the screen */
   color-scheme: light;
 }
 
@@ -58,7 +58,15 @@ main {
   clip-path: inset(0 -100vmax);
 }
 
-#about p { max-width: 70ch; }
+/* About as three small cards side by side */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.about-grid .card h3 { margin: 0 0 0.35rem; font-size: 1.1rem; }
+.about-grid .card p { margin: 0; }
 
 section { padding: 3rem 0; }
 
@@ -251,6 +259,7 @@ kbd {
   .modules { grid-template-columns: repeat(3, 1fr); }
   .lessons { grid-template-columns: repeat(2, 1fr); }
 }
+/* Text grows gently on big screens, so nobody needs to zoom */
 @media (min-width: 1200px) {
-  html { font-size: 17px; }
+  html { font-size: clamp(17px, 0.45vw + 11px, 20px); }
 }
