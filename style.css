@@ -6,10 +6,15 @@
   --link: #b0306a;      /* raspberry: links and small text */
   --card: #ffffff;
   --border: #f6d5e1;
+  --band: #ffe4ee;       /* slightly deeper pink for alternating sections */
+  --page: 1120px;        /* content width on laptops */
   color-scheme: light;
 }
 
 * { box-sizing: border-box; }
+
+/* Keep decorative glows from making the page scroll sideways */
+html { overflow-x: clip; }
 
 body {
   margin: 0;
@@ -29,9 +34,9 @@ header {
 }
 
 nav {
-  max-width: 800px;
+  max-width: var(--page);
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1rem 2rem;
   display: flex;
   gap: 1.5rem;
   justify-content: flex-end;
@@ -41,10 +46,19 @@ a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 main {
-  max-width: 800px;
+  max-width: var(--page);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 2rem;
 }
+
+/* Full-width colored bands behind Studies and Projects */
+#studies, #projects {
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+}
+
+#about p { max-width: 70ch; }
 
 section { padding: 3rem 0; }
 
@@ -120,6 +134,7 @@ section { padding: 3rem 0; }
 }
 
 @media (max-width: 600px) {
+  main { padding: 0 1rem; }
   nav {
     justify-content: center;
     flex-wrap: wrap;
@@ -221,4 +236,21 @@ kbd {
   color: var(--link);
   font-size: 0.8em;
   font-weight: 600;
+}
+
+/* Laptops and bigger screens: use the extra space */
+@media (min-width: 900px) {
+  .hero { padding: 6.5rem 0 4.5rem; align-items: center; }
+  .hero h1 { font-size: 3.6rem; }
+  .hero p { font-size: 1.4rem; }
+  .hero .hero-intro { font-size: 1.1rem; }
+  .avatar { width: 210px; height: 210px; }
+  .hero::before { width: 460px; height: 460px; left: -200px; }
+  .hero::after { width: 380px; height: 380px; right: -140px; }
+  section { padding: 4rem 0; }
+  .modules { grid-template-columns: repeat(3, 1fr); }
+  .lessons { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1200px) {
+  html { font-size: 17px; }
 }
