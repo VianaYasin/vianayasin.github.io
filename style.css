@@ -258,11 +258,11 @@ kbd {
 .chips { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .chips li { background: var(--band); color: var(--text); border-radius: 999px; padding: 0.15rem 0.65rem; font-size: 0.8rem; }
 .bit-row { display: flex; gap: 0.25rem; max-width: 19rem; }
-.bit-row button, .quiz-q button {
+.bit-row button {
   font: inherit; cursor: pointer; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); border-radius: 8px;
 }
 .bit-row button { flex: 1; min-width: 0; padding: 0; height: 2.3rem; font-family: ui-monospace, Consolas, monospace; font-weight: 700; }
-.bit-row button:hover, .quiz-q button:hover { border-color: var(--accent); }
+.bit-row button:hover { border-color: var(--accent); }
 .bit-row button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .card .bit-out { margin-top: 0.4rem; font-size: 0.9rem; }
 .bit-out b { color: var(--link); }
@@ -283,13 +283,6 @@ kbd {
 }
 .fsm-inputs button:hover { border-color: var(--accent); }
 .card .fsm-msg { font-size: 0.85rem; margin-top: 0.45rem; min-height: 2.6em; }
-.quiz-q { display: flex; align-items: center; gap: 0.4rem; margin: 0.35rem 0; font-size: 0.9rem; color: var(--muted); }
-.quiz-q span { flex: 1; }
-.quiz-q button { padding: 0.15rem 0.6rem; font-size: 0.85rem; }
-.quiz-q button.right { background: #e3f6ea; border-color: #3aa76d; color: #1f6b41; }
-.quiz-q button.right::after { content: " ✓"; }
-.quiz-q button.wrong { background: #fde8e8; border-color: #d9534f; color: #9b2c2c; }
-.quiz-q button.wrong::after { content: " ✗"; }
 
 /* Laptops and bigger screens: use the extra space */
 @media (min-width: 900px) {

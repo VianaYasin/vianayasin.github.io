@@ -23,7 +23,7 @@
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#fff0f5">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2026121502">
 </head>
 <body>
   <header>
@@ -151,12 +151,6 @@
         <article class="card">
           <h3>⚖️ Recht für Ingenieure I</h3>
           <p>How law protects people in a digital world: our privacy, fair treatment by algorithms, and free speech online.</p>
-          <div class="quiz">
-            <p class="mini">Quick quiz: is this personal data?</p>
-            <div class="quiz-q" data-answer="yes"><span>Your email address</span><button type="button" data-a="yes">Yes</button><button type="button" data-a="no">No</button></div>
-            <div class="quiz-q" data-answer="yes"><span>Your IP address</span><button type="button" data-a="yes">Yes</button><button type="button" data-a="no">No</button></div>
-            <div class="quiz-q" data-answer="no"><span>Today's weather in Berlin</span><button type="button" data-a="yes">Yes</button><button type="button" data-a="no">No</button></div>
-          </div>
           <details class="topics">
             <summary>What I learned</summary>
             <ul class="chips">
@@ -303,14 +297,6 @@
         }
       }));
     }
-
-    // Personal-data quiz (Rechtliche Grundlagen card)
-    document.querySelectorAll(".quiz-q").forEach(q => {
-      q.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
-        q.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
-        btn.classList.add(btn.dataset.a === q.dataset.answer ? "right" : "wrong");
-      }));
-    });
 
     // Gently fade sections in as you scroll (skipped if the visitor prefers less motion)
     if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
