@@ -7,7 +7,7 @@
   --card: #ffffff;
   --border: #f6d5e1;
   --band: #ffe4ee;       /* slightly deeper pink for alternating sections */
-  --page: min(90vw, 1560px); /* content grows with the screen */
+  --page: min(92vw, 1240px); /* wide enough to fill a laptop, narrow enough to read */
   color-scheme: light;
 }
 
@@ -341,4 +341,45 @@ section[id] { scroll-margin-top: 4.5rem; }
 /* Text grows gently on big screens, so nobody needs to zoom */
 @media (min-width: 1200px) {
   html { font-size: clamp(17px, 0.45vw + 11px, 20px); }
+}
+
+/* Tablets: keep rows full (3 About cards, 3 Projects, 2 x 3 modules) */
+@media (min-width: 601px) and (max-width: 899px) {
+  .about-grid, #projects .cards { grid-template-columns: repeat(3, 1fr); }
+  .modules { grid-template-columns: repeat(2, 1fr); }
+}
+/* Phones: one card per row */
+@media (max-width: 600px) {
+  .about-grid, .cards, .modules { grid-template-columns: 1fr; }
+}
+/* Touch screens: buttons big enough for a finger */
+@media (pointer: coarse) {
+  .topnav a:not(.brand) { padding: 0.45rem 0.7rem; }
+  .topics summary { padding: 0.5rem 0; }
+  .fsm-inputs button { padding: 0.5rem 0.75rem; }
+  .fn-row select { padding: 0.4rem 0.3rem; }
+  .bit-row button { height: 2.75rem; }
+  .card .try, .project .try { padding: 0.4rem 0; }
+}
+
+/* Long text lines are hard to read: keep paragraphs at a comfortable width */
+main section > p, .hero .hero-intro { max-width: 68ch; }
+
+/* Phones: one-line menu, more breathing room, greeting on one line */
+@media (max-width: 600px) {
+  main { padding: 0 1.25rem; }
+  section { padding: 2.25rem 0; }
+  .topnav { flex-wrap: nowrap; justify-content: space-between; gap: 0; padding: 0.5rem 0.6rem; font-size: 0.9rem; }
+  .topnav a:not(.brand) { padding: 0.45rem 0.5rem; }
+  .hero { padding: 2.25rem 0 1.5rem; gap: 1rem; align-items: center; }
+  .hero h1 { font-size: 1.6rem; white-space: nowrap; }
+  .hero p { font-size: 1.1rem; }
+  .hero .hero-intro { font-size: 0.98rem; }
+  .avatar { width: 84px; height: 84px; }
+  .card { padding: 1.1rem 1.15rem; }
+}
+@media (max-width: 350px) {
+  .topnav { font-size: 0.8rem; padding: 0.5rem 0.25rem; }
+  .topnav a:not(.brand) { padding: 0.45rem 0.35rem; }
+  .hero h1 { font-size: 1.4rem; }
 }
