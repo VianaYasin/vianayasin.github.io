@@ -37,7 +37,7 @@
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#fff0f5">
-  <link rel="stylesheet" href="style.css?v=2026121510">
+  <link rel="stylesheet" href="style.css?v=2026121511">
 </head>
 <body>
   <header>
@@ -115,11 +115,6 @@
         <article class="card">
           <h3>🔌 Grundlagen digitaler Systeme</h3>
           <p>How a computer works inside: from signals and bits to logic circuits and RISC-V assembly.</p>
-          <div class="bits" aria-label="Try it: click the bits">
-            <p class="mini">Try it: click the bits 👇</p>
-            <div class="bit-row"></div>
-            <p class="bit-out">= <b>0</b> in decimal</p>
-          </div>
           <details class="topics">
             <summary>What I learned</summary>
             <ul class="chips">
@@ -263,24 +258,6 @@
     };
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-
-    // Bit flipper (Digitale Systeme card): 8 bits -> decimal
-    const bitRow = document.querySelector(".bit-row");
-    if (bitRow) {
-      const out = document.querySelector(".bit-out b");
-      for (let i = 7; i >= 0; i--) {
-        const b = document.createElement("button");
-        b.type = "button"; b.textContent = "0"; b.title = "Worth " + (1 << i);
-        b.dataset.v = 1 << i;
-        b.addEventListener("click", () => {
-          const on = b.textContent === "0";
-          b.textContent = on ? "1" : "0"; b.classList.toggle("on", on);
-          let sum = 0; bitRow.querySelectorAll(".on").forEach(x => sum += +x.dataset.v);
-          out.textContent = sum;
-        });
-        bitRow.append(b);
-      }
-    }
 
     // Gently fade sections in as you scroll (skipped if the visitor prefers less motion)
     if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
