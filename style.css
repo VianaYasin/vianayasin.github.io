@@ -155,7 +155,6 @@ section { padding: 3rem 0; }
 }
 .hero h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 0.5rem; }
 .hero p { color: var(--muted); font-size: 1.25rem; margin: 0; }
-.hero .hero-intro { font-size: 1rem; margin-top: 0.75rem; max-width: 34rem; }
 
 h2 { border-bottom: 2px solid var(--accent); display: inline-block; }
 
@@ -304,7 +303,6 @@ section[id] { scroll-margin-top: 4.5rem; }
   .hero { padding: 6.5rem 0 4.5rem; align-items: center; }
   .hero h1 { font-size: 3.6rem; }
   .hero p { font-size: 1.4rem; }
-  .hero .hero-intro { font-size: 1.1rem; }
   .avatar { width: 210px; height: 210px; }
   .hero::before { width: 460px; height: 460px; left: -200px; }
   .hero::after { width: 380px; height: 380px; right: -140px; }
@@ -334,7 +332,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 }
 
 /* Long text lines are hard to read: keep paragraphs at a comfortable width */
-main section > p, .hero .hero-intro { max-width: 68ch; }
+main section > p { max-width: 68ch; }
 
 /* Phones: one-line menu, more breathing room, greeting on one line */
 @media (max-width: 600px) {
@@ -345,7 +343,6 @@ main section > p, .hero .hero-intro { max-width: 68ch; }
   .hero { padding: 2.25rem 0 1.5rem; gap: 1rem; align-items: center; }
   .hero h1 { font-size: 1.6rem; white-space: nowrap; }
   .hero p { font-size: 1.1rem; }
-  .hero .hero-intro { font-size: 0.98rem; }
   .avatar { width: 84px; height: 84px; }
   .card { padding: 1.1rem 1.15rem; }
   /* Keep the pink glow inside the greeting area, so it does not fade the About heading */
