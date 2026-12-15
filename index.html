@@ -85,7 +85,25 @@
         </article>
         <article class="card">
           <h3>➗ Mathematik I</h3>
-          <p>Discrete structures and logic: sets, relations, proofs and combinatorics.</p>
+          <p>Thinking precisely: logic, proofs and functions, then linear algebra with vectors and matrices, and a first look at calculus.</p>
+          <div class="fn">
+            <p class="mini">Try it: build a function f from {1, 2, 3} to {a, b, c}</p>
+            <div class="fn-row">
+              <label>f(1) = <select><option>a</option><option>b</option><option>c</option></select></label>
+              <label>f(2) = <select><option>a</option><option selected>b</option><option>c</option></select></label>
+              <label>f(3) = <select><option>a</option><option selected>b</option><option>c</option></select></label>
+            </div>
+            <p class="fn-out" aria-live="polite"></p>
+          </div>
+          <details class="topics">
+            <summary>What I learned</summary>
+            <ul class="chips">
+              <li>Logic &amp; truth tables</li><li>Sets &amp; quantifiers</li><li>Relations</li><li>How to prove things</li>
+              <li>Functions</li><li>Formalizing problems</li><li>Strings &amp; permutations</li><li>Optimization</li>
+              <li>Vector spaces</li><li>Matrices</li><li>Determinants &amp; eigenvalues</li><li>Matrix decompositions</li>
+              <li>Exp &amp; log</li><li>Derivatives &amp; integrals</li><li>Smart study techniques</li>
+            </ul>
+          </details>
         </article>
         <article class="card">
           <h3>🔌 Grundlagen digitaler Systeme</h3>
@@ -131,14 +149,22 @@
           <a class="try" href="studies/hackwg.html">🚀 See our hackathon app →</a>
         </article>
         <article class="card">
-          <h3>⚖️ Rechtliche Grundlagen</h3>
-          <p>Law for the digital world: human rights, privacy, the GDPR and the rules for online platforms.</p>
+          <h3>⚖️ Recht für Ingenieure I</h3>
+          <p>How law protects people in a digital world: our privacy, fair treatment by algorithms, and free speech online.</p>
           <div class="quiz">
             <p class="mini">Quick quiz: is this personal data?</p>
             <div class="quiz-q" data-answer="yes"><span>Your email address</span><button type="button" data-a="yes">Yes</button><button type="button" data-a="no">No</button></div>
             <div class="quiz-q" data-answer="yes"><span>Your IP address</span><button type="button" data-a="yes">Yes</button><button type="button" data-a="no">No</button></div>
             <div class="quiz-q" data-answer="no"><span>Today's weather in Berlin</span><button type="button" data-a="yes">Yes</button><button type="button" data-a="no">No</button></div>
           </div>
+          <details class="topics">
+            <summary>What I learned</summary>
+            <ul class="chips">
+              <li>What law is</li><li>Human rights</li><li>Why privacy matters</li><li>The GDPR</li>
+              <li>Group privacy</li><li>Algorithmic bias</li><li>Non-discrimination law</li><li>Fairness metrics</li>
+              <li>Free speech</li><li>Digital Services Act</li><li>Generative AI &amp; hallucinations</li>
+            </ul>
+          </details>
         </article>
       </div>
     </section>
@@ -243,6 +269,21 @@
         });
         bitRow.append(b);
       }
+    }
+
+    // Function checker (Mathematik card)
+    const fn = document.querySelector(".fn");
+    if (fn) {
+      const sels = [...fn.querySelectorAll("select")], out = fn.querySelector(".fn-out");
+      const check = () => {
+        const vals = sels.map(s => s.value), distinct = new Set(vals).size;
+        const inj = distinct === vals.length, sur = distinct === 3;
+        const tag = (ok, name) => `<span class="${ok ? "yes" : "no"}">${ok ? "✓" : "✗"} ${name}</span>`;
+        out.innerHTML = tag(inj, "injective") + tag(sur, "surjective") + tag(inj && sur, "bijective") +
+          `<br><small>${inj && sur ? "Every letter is hit exactly once 🎉" : inj ? "" : "Two numbers share a letter, so some letter is never hit."}</small>`;
+      };
+      sels.forEach(s => s.addEventListener("change", check));
+      check();
     }
 
     // Door state machine (Modellierung card)
