@@ -23,11 +23,12 @@
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#fff0f5">
-  <link rel="stylesheet" href="style.css?v=2026121502">
+  <link rel="stylesheet" href="style.css?v=2026121504">
 </head>
 <body>
   <header>
-    <nav>
+    <nav class="topnav">
+      <a class="brand" href="#top">Viana<span>.</span></a>
       <a href="#about">About</a>
       <a href="#studies">Studies</a>
       <a href="#teaching">Teaching</a>
@@ -36,12 +37,13 @@
     </nav>
   </header>
 
-  <main>
+  <main id="top">
     <section class="hero">
       <div>
         <h1>Hi, I'm Viana 👋</h1>
         <p>Welcome to my website.</p>
-        <p class="hero-intro">Grab a coffee ☕ and explore what I'm learning, teaching and building.</p>      </div>
+        <p class="hero-intro">Grab a coffee ☕ and explore what I'm learning, teaching and building.</p>
+      </div>
       <picture>
         <source srcset="images/viana.webp" type="image/webp">
         <img class="avatar" src="images/viana.jpg" alt="Portrait of Viana Yasin" width="600" height="600">
@@ -49,7 +51,7 @@
     </section>
 
     <section id="about">
-      <h2>About</h2>
+      <h2>🙋‍♀️ About</h2>
       <div class="about-grid">
         <article class="card">
           <h3>🎓 Student</h3>
@@ -67,7 +69,7 @@
     </section>
 
     <section id="studies">
-      <h2>Studies</h2>
+      <h2>🎓 Studies</h2>
       <p><strong>B.Sc. IT-Systems Engineering</strong> · Hasso Plattner Institute</p>
       <p class="muted">The modules I took in my first semester:</p>
       <div class="cards modules">
@@ -164,7 +166,7 @@
     </section>
 
     <section id="teaching">
-      <h2>Teaching</h2>
+      <h2>👩‍🏫 Teaching</h2>
       <p><strong><a href="https://open.hpi.de/learn/dk2627-webentwicklung" target="_blank" rel="noopener">Web development course</a></strong> · HPI Digital College (Digitalkolleg) 2026/27</p>
       <p class="muted">Here are the slides from my sessions. They're in German and interactive: every live example has a code editor you can change and run. Use the arrow keys to move between slides and <kbd>F</kbd> for full screen.</p>
       <div class="lessons">
@@ -212,7 +214,7 @@
     </section>
 
     <section id="projects">
-      <h2>Projects</h2>
+      <h2>🎮 Projects</h2>
       <div class="cards">
         <article class="card project">
           <h3>🧪 oTree experiments</h3>
@@ -235,10 +237,15 @@
     </section>
 
     <section id="contact">
-      <h2>Contact</h2>
-      <p>Find me on <a href="https://www.linkedin.com/in/viana-yasin-b33307265/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      <h2>💬 Contact</h2>
+      <div class="contact-card">
+        <p>Want to talk about studies, teaching or a project? I'm happy to connect.</p>
+        <a class="btn-link" href="https://www.linkedin.com/in/viana-yasin-b33307265/" target="_blank" rel="noopener">Connect on LinkedIn →</a>
+      </div>
     </section>
   </main>
+
+  <a class="to-top" href="#top" aria-label="Back to top">↑</a>
 
   <footer>
     <p>&copy; <span id="year"></span> Viana</p>
@@ -246,6 +253,21 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Highlight the menu item of the section you are reading
+    const navLinks = [...document.querySelectorAll(".topnav a[href^='#']:not(.brand)")];
+    const spySections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const toTop = document.querySelector(".to-top");
+    const onScroll = () => {
+      const y = scrollY + innerHeight * 0.35;
+      let current = null;
+      spySections.forEach(s => { if (s.offsetTop <= y) current = s.id; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = spySections.at(-1).id;
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+      toTop.classList.toggle("show", scrollY > innerHeight * 0.8);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
     // Bit flipper (Digitale Systeme card): 8 bits -> decimal
     const bitRow = document.querySelector(".bit-row");
