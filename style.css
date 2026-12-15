@@ -22,6 +22,7 @@ body {
 header {
   position: sticky;
   top: 0;
+  z-index: 10;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
@@ -98,6 +99,7 @@ h2 { border-bottom: 2px solid var(--accent); display: inline-block; }
 .card h3 { margin-top: 0; }
 .modules { margin-top: 1.25rem; }
 .project { display: flex; flex-direction: column; }
+.project .try { display: inline-block; margin-top: 0.75rem; font-weight: 600; }
 .project .tags { margin-top: auto; padding-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .modules .card h3 { font-size: 1.05rem; }
 .card p { color: var(--muted); margin-bottom: 0; }
