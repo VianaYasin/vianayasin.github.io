@@ -1,11 +1,11 @@
 :root {
-  --bg: #faf7f5;        /* warm off-white */
-  --text: #2b2125;      /* near-black with a warm tint */
-  --muted: #6b5d63;     /* soft taupe-grey */
-  --accent: #9d4b6a;    /* deep rose / mulberry */
-  --link: #9d4b6a;
+  --bg: #fff0f5;        /* blush pink background */
+  --text: #3d1f2b;      /* dark plum */
+  --muted: #7a5563;
+  --accent: #e7608f;    /* rose: borders, circles, underlines */
+  --link: #b0306a;      /* raspberry: links and small text */
   --card: #ffffff;
-  --border: #ece4e1;
+  --border: #f6d5e1;
   color-scheme: light;
 }
 
@@ -22,8 +22,7 @@ body {
 header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: var(--card);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
@@ -64,7 +63,7 @@ section { padding: 3rem 0; }
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--card);
-  box-shadow: 0 0 0 2px var(--accent), 0 6px 18px rgba(43, 33, 37, 0.12);
+  box-shadow: 0 0 0 2px var(--accent), 0 6px 18px rgba(231, 96, 143, 0.22);
 }
 
 @media (max-width: 600px) {
