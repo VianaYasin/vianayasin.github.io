@@ -73,15 +73,35 @@
       <div class="cards modules">
         <article class="card">
           <h3>💻 Programmiertechnik I</h3>
-          <p>Programming fundamentals: algorithms, data structures and writing clean code.</p>
+          <p>Programming in C: from "Hello World" all the way down to memory, pointers and assembler.</p>
+          <details class="topics">
+            <summary>What I learned</summary>
+            <ul class="chips">
+              <li>Loops &amp; functions</li><li>Arrays &amp; strings</li><li>Recursion</li><li>Bitmaps</li>
+              <li>malloc &amp; the heap</li><li>Structs &amp; lists</li><li>Function pointers</li><li>Debugging with gdb</li>
+              <li>Scheme</li><li>6502 assembler</li><li>🎄 LED project with Arduino</li>
+            </ul>
+          </details>
         </article>
         <article class="card">
           <h3>➗ Mathematik I</h3>
           <p>Discrete structures and logic: sets, relations, proofs and combinatorics.</p>
         </article>
         <article class="card">
-          <h3>🔌 Digitale Systeme</h3>
-          <p>How computers work at the lowest level: number systems, Boolean logic and circuits.</p>
+          <h3>🔌 Grundlagen digitaler Systeme</h3>
+          <p>How a computer works inside: from signals and bits to logic circuits and RISC-V assembly.</p>
+          <div class="bits" aria-label="Try it: click the bits">
+            <p class="mini">Try it: click the bits 👇</p>
+            <div class="bit-row"></div>
+            <p class="bit-out">= <b>0</b> in decimal</p>
+          </div>
+          <details class="topics">
+            <summary>What I learned</summary>
+            <ul class="chips">
+              <li>Signals &amp; sampling</li><li>Binary numbers</li><li>Boolean logic</li><li>Flip-flops</li>
+              <li>State machines 🚦</li><li>How a CPU runs code</li><li>RISC-V assembly</li><li>The stack</li>
+            </ul>
+          </details>
         </article>
         <article class="card">
           <h3>🧩 Modellierung I</h3>
@@ -89,11 +109,18 @@
         </article>
         <article class="card">
           <h3>📈 Wirtschaft</h3>
-          <p>Economics and business fundamentals for IT engineers.</p>
+          <p>How markets work, why people buy what they buy, and how to build a product people really want.</p>
+          <a class="try" href="studies/hackwg.html">🚀 See our hackathon app →</a>
         </article>
         <article class="card">
           <h3>⚖️ Rechtliche Grundlagen</h3>
-          <p>Legal foundations of IT: contracts, data protection and copyright.</p>
+          <p>Law for the digital world: human rights, privacy, the GDPR and the rules for online platforms.</p>
+          <div class="quiz">
+            <p class="mini">Quick quiz: is this personal data?</p>
+            <div class="quiz-q" data-answer="yes"><span>Your email address</span><button type="button" data-a="yes">Yes</button><button type="button" data-a="no">No</button></div>
+            <div class="quiz-q" data-answer="yes"><span>Your IP address</span><button type="button" data-a="yes">Yes</button><button type="button" data-a="no">No</button></div>
+            <div class="quiz-q" data-answer="no"><span>Today's weather in Berlin</span><button type="button" data-a="yes">Yes</button><button type="button" data-a="no">No</button></div>
+          </div>
         </article>
       </div>
     </section>
@@ -181,6 +208,32 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Bit flipper (Digitale Systeme card): 8 bits -> decimal
+    const bitRow = document.querySelector(".bit-row");
+    if (bitRow) {
+      const out = document.querySelector(".bit-out b");
+      for (let i = 7; i >= 0; i--) {
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = "0"; b.title = "Worth " + (1 << i);
+        b.dataset.v = 1 << i;
+        b.addEventListener("click", () => {
+          const on = b.textContent === "0";
+          b.textContent = on ? "1" : "0"; b.classList.toggle("on", on);
+          let sum = 0; bitRow.querySelectorAll(".on").forEach(x => sum += +x.dataset.v);
+          out.textContent = sum;
+        });
+        bitRow.append(b);
+      }
+    }
+
+    // Personal-data quiz (Rechtliche Grundlagen card)
+    document.querySelectorAll(".quiz-q").forEach(q => {
+      q.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+        q.querySelectorAll("button").forEach(x => x.classList.remove("right", "wrong"));
+        btn.classList.add(btn.dataset.a === q.dataset.answer ? "right" : "wrong");
+      }));
+    });
 
     // Gently fade sections in as you scroll (skipped if the visitor prefers less motion)
     if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

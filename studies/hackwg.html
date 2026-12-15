@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HackWG: JobSwipe · Viana Yasin</title>
+  <meta name="description" content="JobSwipe: the app idea my team built in 1.5 days at the HackWG hackathon at HPI.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .facts { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 1.25rem 0; }
+    .facts div { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1rem; text-align: center; }
+    .facts b { display: block; font-size: 1.6rem; color: var(--link); }
+    .facts span { color: var(--muted); font-size: 0.9rem; }
+    .challenge { background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1rem 1.25rem; font-size: 1.1rem; font-style: italic; }
+
+    .steps { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+    .step { font: inherit; cursor: pointer; border: 1.5px solid var(--border); background: var(--card); color: var(--text); border-radius: 999px; padding: 0.5rem 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .step:hover { border-color: var(--accent); }
+    .step .n { width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--band); font-size: 0.85rem; font-weight: 700; }
+    .step[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+    .step[aria-selected="true"] .n { background: var(--accent); color: #fff; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; min-height: 9rem; }
+    .panel h3 { margin-top: 0; }
+    .panel p { margin-bottom: 0.5rem; }
+    .needs { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-top: 0.75rem; }
+    .needs div { background: var(--bg); border-radius: 10px; padding: 0.7rem 0.9rem; }
+
+    .phone { width: min(320px, 100%); margin: 1.25rem auto 0; background: #2b1d24; border-radius: 32px; padding: 14px; box-shadow: 0 12px 30px rgba(61, 31, 43, 0.25); }
+    .screen { background: var(--bg); border-radius: 22px; padding: 1rem; min-height: 400px; display: flex; flex-direction: column; }
+    .app-bar { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--link); margin-bottom: 0.75rem; }
+    .app-bar small { color: var(--muted); font-weight: 600; }
+    .deck { position: relative; flex: 1; min-height: 250px; }
+    .job { position: absolute; inset: 0; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 1.25rem; display: flex; flex-direction: column; touch-action: none; user-select: none; cursor: grab; transition: transform 0.3s ease, opacity 0.3s ease; }
+    .job .emoji { font-size: 2.6rem; }
+    .job h3 { margin: 0.5rem 0 0.25rem; }
+    .job p { margin: 0.15rem 0; color: var(--muted); font-size: 0.92rem; }
+    .job .pay { margin-top: auto; font-weight: 700; color: var(--text); }
+    .job .stamp { position: absolute; top: 1rem; right: 1rem; font-weight: 800; padding: 0.15rem 0.6rem; border-radius: 8px; border: 3px solid; opacity: 0; transform: rotate(12deg); }
+    .job .stamp.yes { color: #2f8f5b; }
+    .job .stamp.no { color: #c0392b; left: 1rem; right: auto; transform: rotate(-12deg); }
+    .controls { display: flex; justify-content: center; gap: 1.25rem; margin-top: 0.9rem; }
+    .controls button { font-size: 1.4rem; width: 3.4rem; height: 3.4rem; border-radius: 50%; border: 0; cursor: pointer; background: #fff; box-shadow: 0 3px 10px rgba(61, 31, 43, 0.15); }
+    .controls button:hover { transform: scale(1.06); }
+    .controls button:disabled { opacity: 0.4; cursor: default; transform: none; }
+    .result { text-align: center; padding: 1rem 0.5rem; }
+    .result ul { text-align: left; padding-left: 1.2rem; }
+    .demo-note { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 0.75rem; }
+    .btn { display: inline-block; font: inherit; font-weight: 600; border: 0; border-radius: 999px; padding: 0.55rem 1.2rem; background: var(--accent); color: #fff; cursor: pointer; }
+    .back { display: inline-block; margin-top: 1.5rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="../index.html#studies">← Back to my website</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="display:block">
+      <h1>HackWG: JobSwipe 🚀</h1>
+      <p>The app idea my team built at a hackathon in the Wirtschaft module.</p>
+    </section>
+
+    <section style="padding-top:0">
+      <h2>What is HackWG?</h2>
+      <p>HackWG is a short hackathon in the <strong>Wirtschaftliche Grundlagen</strong> (economics) module at HPI. Teams of five, with no team leader, get one challenge and go from first interviews to a finished pitch.</p>
+      <div class="facts">
+        <div><b>1.5</b><span>days</span></div>
+        <div><b>5</b><span>people per team</span></div>
+        <div><b>30</b><span>teams</span></div>
+        <div><b>1</b><span>pitch at the end</span></div>
+      </div>
+      <p class="challenge">"How can we help students find a side job that fits their new life as students?"</p>
+    </section>
+
+    <section>
+      <h2>Our journey, step by step</h2>
+      <p class="muted">Click a step to see what we did.</p>
+      <div class="steps" role="tablist">
+        <button class="step" role="tab" aria-selected="true" data-step="0"><span class="n">1</span>Interviews</button>
+        <button class="step" role="tab" aria-selected="false" data-step="1"><span class="n">2</span>The problem</button>
+        <button class="step" role="tab" aria-selected="false" data-step="2"><span class="n">3</span>Our idea</button>
+        <button class="step" role="tab" aria-selected="false" data-step="3"><span class="n">4</span>Business model</button>
+        <button class="step" role="tab" aria-selected="false" data-step="4"><span class="n">5</span>The pitch</button>
+      </div>
+
+      <div class="panel" role="tabpanel">
+        <div data-panel="0">
+          <h3>🎤 1. Talking to students</h3>
+          <p>We started by interviewing students about their job search. One sentence came up again and again: <em>"Job search is brutal."</em></p>
+          <p>Writing a CV, a cover letter and long forms takes an hour per application. Then you wait for weeks, and often you never hear back at all.</p>
+        </div>
+        <div data-panel="1" hidden>
+          <h3>🙋‍♀️ 2. Meet Lena</h3>
+          <p>To keep our focus, we created Lena: 21, studies computer science, motivated, learns fast, but has no work experience and no contacts. What she really wants is simple:</p>
+          <div class="needs">
+            <div>⚡ An application that is <strong>quick</strong></div>
+            <div>📬 An answer that <strong>surely comes</strong></div>
+            <div>🌱 A job to <strong>gain experience</strong></div>
+          </div>
+          <p style="margin-top:0.9rem">Companies have a problem too: 200 applications for the same job, and most sound the same, because AI wrote them.</p>
+        </div>
+        <div data-panel="2" hidden>
+          <h3>💡 3. JobSwipe</h3>
+          <p>Our idea: <strong>JobSwipe</strong>, an app the university offers its students, just like Moodle. Students swipe through side jobs that fit them and apply with one swipe, using their profile.</p>
+          <p>We built a clickable <strong>prototype</strong> to show how it works. You can try a mini version below! 👇</p>
+        </div>
+        <div data-panel="3" hidden>
+          <h3>📊 4. Does it work as a business?</h3>
+          <p>A good idea is not enough. We filled in a <strong>Lean Canvas</strong>: who has the problem, what makes our solution special, and how the app could pay for itself.</p>
+          <p>Then we planned how to reach students and companies in three phases: <strong>create value</strong>, <strong>stand out</strong>, and <strong>test &amp; grow</strong>.</p>
+        </div>
+        <div data-panel="4" hidden>
+          <h3>🎉 5. The pitch</h3>
+          <p>At the end, every team pitched in front of everyone. We told Lena's story and showed how JobSwipe solves it for her: <em>"Nobody should wait for weeks. And nobody wants to read 200 AI applications."</em></p>
+          <p>And I learned a lot about teamwork: how a group without a leader still finds its way to a result.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Try it: swipe like Lena 👆</h2>
+      <p>Swipe right ❤️ to apply, left ✕ to skip. On a phone you can drag the cards.</p>
+
+      <div class="phone">
+        <div class="screen">
+          <div class="app-bar">JobSwipe <small id="count"></small></div>
+          <div class="deck" id="deck"></div>
+          <div class="result" id="result" hidden></div>
+          <div class="controls" id="controls">
+            <button type="button" id="no" aria-label="Skip">✕</button>
+            <button type="button" id="yes" aria-label="Apply">❤️</button>
+          </div>
+        </div>
+      </div>
+      <p class="demo-note">Just a demo: the jobs are made up.</p>
+
+      <a class="back" href="../index.html#studies">← Back to my website</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Viana</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Journey tabs
+    const steps = document.querySelectorAll(".step");
+    const panels = document.querySelectorAll("[data-panel]");
+    steps.forEach(s => s.addEventListener("click", () => {
+      steps.forEach(x => x.setAttribute("aria-selected", x === s));
+      panels.forEach(p => p.hidden = p.dataset.panel !== s.dataset.step);
+    }));
+
+    // Swipe demo
+    const jobs = [
+      { e: "💻", t: "Web developer (student job)", c: "Start-up in Potsdam", h: "10 h / week · remote possible", p: "€16 / hour" },
+      { e: "☕", t: "Barista", c: "Café near campus", h: "Weekends", p: "€13.50 / hour + tips" },
+      { e: "🧑‍🏫", t: "Tutor for first-semester students", c: "University", h: "6 h / week · fits your timetable", p: "€14 / hour" },
+      { e: "🛠️", t: "IT support", c: "Local company", h: "12 h / week", p: "€15 / hour" },
+      { e: "🔬", t: "Research assistant", c: "University lab", h: "8 h / week", p: "€14 / hour" }
+    ];
+    const deck = document.getElementById("deck"), result = document.getElementById("result");
+    const controls = document.getElementById("controls"), count = document.getElementById("count");
+    let i = 0, liked = [];
+
+    function render() {
+      deck.innerHTML = "";
+      if (i >= jobs.length) return finish();
+      count.textContent = (i + 1) + " / " + jobs.length;
+      const j = jobs[i];
+      const card = document.createElement("div");
+      card.className = "job";
+      card.innerHTML = `<span class="stamp yes">APPLY</span><span class="stamp no">SKIP</span>
+        <div class="emoji">${j.e}</div><h3>${j.t}</h3><p>🏢 ${j.c}</p><p>🕒 ${j.h}</p><div class="pay">${j.p}</div>`;
+      deck.append(card);
+      drag(card);
+    }
+
+    function decide(like) {
+      const card = deck.querySelector(".job");
+      if (!card) return;
+      if (like) liked.push(jobs[i]);
+      card.style.transform = `translateX(${like ? 140 : -140}%) rotate(${like ? 18 : -18}deg)`;
+      card.style.opacity = "0";
+      i++;
+      setTimeout(render, 280);
+    }
+
+    function finish() {
+      controls.hidden = true; deck.hidden = true; count.textContent = "";
+      result.hidden = false;
+      result.innerHTML = liked.length
+        ? `<p style="font-size:2rem;margin:0">🎉</p><p><strong>You applied to ${liked.length} job${liked.length > 1 ? "s" : ""}</strong>, in seconds instead of hours:</p>
+           <ul>${liked.map(j => `<li>${j.e} ${j.t}</li>`).join("")}</ul><p class="muted">And in JobSwipe, every application gets an answer. 📬</p>`
+        : `<p style="font-size:2rem;margin:0">🤔</p><p>No job for you this time. Try again!</p>`;
+      const again = document.createElement("button");
+      again.className = "btn"; again.textContent = "Swipe again";
+      again.onclick = () => { i = 0; liked = []; result.hidden = true; deck.hidden = false; controls.hidden = false; render(); };
+      result.append(again);
+    }
+
+    function drag(card) {
+      let x0 = null, dx = 0;
+      const yes = card.querySelector(".stamp.yes"), no = card.querySelector(".stamp.no");
+      card.addEventListener("pointerdown", e => { x0 = e.clientX; card.setPointerCapture(e.pointerId); card.style.transition = "none"; });
+      card.addEventListener("pointermove", e => {
+        if (x0 === null) return;
+        dx = e.clientX - x0;
+        card.style.transform = `translateX(${dx}px) rotate(${dx / 15}deg)`;
+        yes.style.opacity = Math.max(0, dx / 100); no.style.opacity = Math.max(0, -dx / 100);
+      });
+      const end = () => {
+        if (x0 === null) return;
+        x0 = null; card.style.transition = "";
+        if (Math.abs(dx) > 90) decide(dx > 0);
+        else { card.style.transform = ""; yes.style.opacity = 0; no.style.opacity = 0; }
+        dx = 0;
+      };
+      card.addEventListener("pointerup", end);
+      card.addEventListener("pointercancel", end);
+    }
+
+    document.getElementById("yes").onclick = () => decide(true);
+    document.getElementById("no").onclick = () => decide(false);
+    document.addEventListener("keydown", e => { if (e.key === "ArrowRight") decide(true); if (e.key === "ArrowLeft") decide(false); });
+    render();
+  </script>
+</body>
+</html>
