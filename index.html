@@ -105,7 +105,25 @@
         </article>
         <article class="card">
           <h3>🧩 Modellierung I</h3>
-          <p>Describing systems formally with models, diagrams and graphs.</p>
+          <p>Describing systems with models: their data, their structure and how they behave.</p>
+          <div class="fsm">
+            <p class="mini">Try it: a door as a state machine 🚪</p>
+            <div class="fsm-states">
+              <span data-s="open">Open</span><span data-s="closed" class="on">Closed</span><span data-s="locked">Locked</span>
+            </div>
+            <div class="fsm-inputs">
+              <button type="button" data-i="open">open</button><button type="button" data-i="close">close</button><button type="button" data-i="lock">lock</button><button type="button" data-i="unlock">unlock</button>
+            </div>
+            <p class="fsm-msg" aria-live="polite">The door is closed. Pick an input!</p>
+          </div>
+          <details class="topics">
+            <summary>What I learned</summary>
+            <ul class="chips">
+              <li>Models &amp; metamodels</li><li>Syntax &amp; semantics</li><li>Sets, relations &amp; graphs</li><li>ER diagrams</li>
+              <li>UML class diagrams</li><li>Use case diagrams</li><li>FMC block diagrams</li><li>Flowcharts</li>
+              <li>Finite automata</li><li>UML state diagrams</li>
+            </ul>
+          </details>
         </article>
         <article class="card">
           <h3>📈 Wirtschaft</h3>
@@ -225,6 +243,24 @@
         });
         bitRow.append(b);
       }
+    }
+
+    // Door state machine (Modellierung card)
+    const fsm = document.querySelector(".fsm");
+    if (fsm) {
+      const next = { open: { close: "closed" }, closed: { open: "open", lock: "locked" }, locked: { unlock: "closed" } };
+      const msg = fsm.querySelector(".fsm-msg");
+      let state = "closed";
+      fsm.querySelectorAll(".fsm-inputs button").forEach(b => b.addEventListener("click", () => {
+        const to = next[state][b.dataset.i];
+        if (to) {
+          msg.textContent = `${state} → ${b.dataset.i} → ${to}`;
+          state = to;
+          fsm.querySelectorAll(".fsm-states span").forEach(s => s.classList.toggle("on", s.dataset.s === state));
+        } else {
+          msg.textContent = `"${b.dataset.i}" is not possible when the door is ${state}. ✋`;
+        }
+      }));
     }
 
     // Personal-data quiz (Rechtliche Grundlagen card)
