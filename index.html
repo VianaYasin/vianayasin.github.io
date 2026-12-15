@@ -41,8 +41,7 @@
       <div>
         <h1>Hi, I'm Viana 👋</h1>
         <p>Welcome to my website.</p>
-        <p class="hero-intro">Grab a coffee ☕ and explore what I'm learning, teaching and building.</p>
-      </div>
+        <p class="hero-intro">Grab a coffee ☕ and explore what I'm learning, teaching and building.</p>      </div>
       <picture>
         <source srcset="images/viana.webp" type="image/webp">
         <img class="avatar" src="images/viana.jpg" alt="Portrait of Viana Yasin" width="600" height="600">
@@ -53,7 +52,7 @@
       <h2>About</h2>
       <p>I am a Bachelor student at Hasso Plattner Institute in Germany.</p>
       <p>I also work as a tutor at the HPI Digital College (Digitalkolleg), where I teach HTML, CSS and JavaScript.</p>
-      <p>When I'm not coding, I love traveling the world. 🌍</p>
+      <p>I love to see the world and discover new places. 🌍</p>
     </section>
 
     <section id="studies">
@@ -171,6 +170,22 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Gently fade sections in as you scroll (skipped if the visitor prefers less motion)
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const items = document.querySelectorAll("main section:not(.hero)");
+      document.documentElement.classList.add("reveal-on");
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(el => {
+        // Sections already on screen show right away; the rest fade in when reached
+        if (el.getBoundingClientRect().top < innerHeight) el.classList.add("visible");
+        else io.observe(el);
+      });
+    }
   </script>
 </body>
 </html>

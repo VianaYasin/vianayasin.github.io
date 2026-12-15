@@ -17,6 +17,7 @@ body {
   line-height: 1.6;
   background: var(--bg);
   color: var(--text);
+  overflow-x: clip;
 }
 
 header {
@@ -48,11 +49,62 @@ main {
 section { padding: 3rem 0; }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   padding: 5rem 0 3rem;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1.5rem;
+}
+
+/* Soft, slowly drifting color glow behind the greeting */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.hero::before {
+  width: 320px; height: 320px;
+  top: 0; left: -120px;
+  background: #f9b9cf;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.hero::after {
+  width: 260px; height: 260px;
+  top: 40px; right: -80px;
+  background: #fde2c4;
+  animation: drift 18s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(40px, 30px) scale(1.12); }
+}
+
+/* Cards lift a little on hover */
+.card { transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(231, 96, 143, 0.15);
+}
+
+/* Sections fade in on scroll (only when JavaScript turns it on) */
+.reveal-on main section:not(.hero) {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-on main section.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero::after { animation: none; }
+  .card { transition: none; }
 }
 
 .hero picture { flex: none; }
