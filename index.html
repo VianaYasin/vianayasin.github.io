@@ -37,7 +37,7 @@
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#fff0f5">
-  <link rel="stylesheet" href="style.css?v=2026121508">
+  <link rel="stylesheet" href="style.css?v=2026121509">
 </head>
 <body>
   <header>
@@ -140,16 +140,6 @@
         <article class="card">
           <h3>🧩 Modellierung I</h3>
           <p>Describing systems with models: their data, their structure and how they behave.</p>
-          <div class="fsm">
-            <p class="mini">Try it: a door as a state machine 🚪</p>
-            <div class="fsm-states">
-              <span data-s="open">Open</span><span data-s="closed" class="on">Closed</span><span data-s="locked">Locked</span>
-            </div>
-            <div class="fsm-inputs">
-              <button type="button" data-i="open">open</button><button type="button" data-i="close">close</button><button type="button" data-i="lock">lock</button><button type="button" data-i="unlock">unlock</button>
-            </div>
-            <p class="fsm-msg" aria-live="polite">The door is closed. Pick an input!</p>
-          </div>
           <details class="topics">
             <summary>What I learned</summary>
             <ul class="chips">
@@ -314,24 +304,6 @@
       };
       sels.forEach(s => s.addEventListener("change", check));
       check();
-    }
-
-    // Door state machine (Modellierung card)
-    const fsm = document.querySelector(".fsm");
-    if (fsm) {
-      const next = { open: { close: "closed" }, closed: { open: "open", lock: "locked" }, locked: { unlock: "closed" } };
-      const msg = fsm.querySelector(".fsm-msg");
-      let state = "closed";
-      fsm.querySelectorAll(".fsm-inputs button").forEach(b => b.addEventListener("click", () => {
-        const to = next[state][b.dataset.i];
-        if (to) {
-          msg.textContent = `${state} → ${b.dataset.i} → ${to}`;
-          state = to;
-          fsm.querySelectorAll(".fsm-states span").forEach(s => s.classList.toggle("on", s.dataset.s === state));
-        } else {
-          msg.textContent = `"${b.dataset.i}" is not possible when the door is ${state}. ✋`;
-        }
-      }));
     }
 
     // Gently fade sections in as you scroll (skipped if the visitor prefers less motion)
