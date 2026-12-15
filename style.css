@@ -319,7 +319,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 
 /* Tablets: keep rows full (3 About cards, 3 Projects, 2 x 3 modules) */
 @media (min-width: 601px) and (max-width: 899px) {
-  .about-grid, #projects .cards { grid-template-columns: repeat(3, 1fr); }
+  .about-grid { grid-template-columns: repeat(3, 1fr); }
   .modules { grid-template-columns: repeat(2, 1fr); }
 }
 /* Phones: one card per row */
@@ -357,3 +357,7 @@ main section > p, .hero .hero-intro { max-width: 68ch; }
   .topnav a:not(.brand) { padding: 0.45rem 0.35rem; }
   .hero h1 { font-size: 1.4rem; }
 }
+
+
+/* Projects: one card for now, so keep it at a normal card width */
+#projects .cards { grid-template-columns: minmax(0, 26rem); }
